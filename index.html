@@ -16,17 +16,19 @@ body{background:radial-gradient(circle at 50% 0%,#1f1c14 0%,#0e0e11 70%) fixed;c
 h1,h2{font-family:Georgia,serif;font-weight:normal;color:var(--y)}
 h1{font-size:2.2rem;text-shadow:0 0 18px var(--glow);margin-bottom:.4rem}
 h2{font-size:1.5rem;margin:2.8rem 0 .5rem;border-left:4px solid var(--y);padding-left:.7rem}
+h2[hidden]{display:none}
 .sub{color:var(--mut);line-height:1.5;margin-bottom:.8rem}
 .box{background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:1.2rem}
 .q{font-family:Georgia,serif;font-size:1.2rem;line-height:1.4;margin:.4rem 0 1rem}
 .opts{display:grid;gap:.6rem}
-.opt{background:#17171b;border:1px solid rgba(250,204,21,.3);border-radius:12px;color:var(--text);font:inherit;padding:.8rem 1rem;text-align:left;cursor:pointer;transition:border-color .2s,background .2s}
+.opt{background:#17171b;border:1px solid rgba(250,204,21,.3);border-radius:12px;color:var(--text);font:inherit;padding:.8rem 1rem;text-align:left;cursor:pointer;transition:border-color .2s}
 .opt:hover,.opt:focus-visible{border-color:var(--y);outline:none}
 .opt.good{background:rgba(74,222,128,.15);border-color:var(--ok)}
 .opt.bad{background:rgba(248,113,113,.12);border-color:#f87171}
 .fb{min-height:1.5em;margin-top:.8rem;color:var(--mut)}
 .bar{height:6px;background:#26262b;border-radius:3px;margin-bottom:.6rem;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#16a34a,var(--y));transition:width .4s}
+.round{color:var(--mut);font-size:.85rem}
 .step{margin-bottom:1rem}
 .step h3{font-size:1rem;color:var(--mut);font-weight:normal;margin-bottom:.5rem}
 .chips{display:flex;flex-wrap:wrap;gap:.5rem}
@@ -41,35 +43,37 @@ h2{font-size:1.5rem;margin:2.8rem 0 .5rem;border-left:4px solid var(--y);padding
 .vale .ic{display:block;font-size:2rem;margin-bottom:.3rem}
 .vale .lb{font-size:.9rem;line-height:1.3}
 .vale.used{opacity:.5;border-style:solid}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:.8rem}
-.env{background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:1rem .6rem;color:var(--text);font:inherit;cursor:pointer;text-align:center;transition:transform .2s,border-color .2s}
-.env:hover,.env:focus-visible{transform:translateY(-4px);border-color:var(--y);outline:none}
-.env .ic{display:block;font-size:2rem;margin-bottom:.3rem}
-.env .lb{font-size:.85rem;line-height:1.3}
-.env.open{opacity:.7;border-color:rgba(250,204,21,.5)}
-.meta{color:var(--mut);font-size:.9rem;margin-bottom:.8rem}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1.2rem .9rem;padding:.5rem}
+.pol{background:#f4efe1;color:#2b2411;border:none;border-radius:4px;padding:.6rem .6rem 1.2rem;cursor:pointer;font:inherit;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.5);transition:transform .25s;transform:rotate(var(--r,-2deg))}
+.pol:nth-child(even){--r:2.5deg}
+.pol:hover,.pol:focus-visible{transform:rotate(0) scale(1.05);outline:none}
+.pol img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:2px;margin-bottom:.6rem}
+.pol span{font-family:Georgia,serif;font-size:.9rem}
 .audio{background:var(--card);border-radius:14px;padding:1rem;margin-bottom:.8rem}
 .audio p{margin-bottom:.5rem;color:var(--y)}
 .audio audio{width:100%}
 .end{text-align:center;color:var(--mut);margin-top:2.5rem;font-size:.9rem}
 .modal{position:fixed;inset:0;background:rgba(5,5,7,.82);backdrop-filter:blur(6px);display:grid;place-items:center;padding:1rem;z-index:50}
 .modal[hidden]{display:none}
-.sheet{position:relative;width:100%;max-width:480px;background:#17171b;border:1px solid rgba(250,204,21,.4);border-radius:18px;padding:1.8rem 1.4rem;box-shadow:0 10px 50px rgba(250,204,21,.18);animation:pop .35s cubic-bezier(.2,1.3,.4,1)}
+.sheet{position:relative;width:100%;max-width:480px;max-height:92vh;overflow:auto;background:#17171b;border:1px solid rgba(250,204,21,.4);border-radius:18px;padding:1.8rem 1.4rem;box-shadow:0 10px 50px rgba(250,204,21,.18);animation:pop .35s cubic-bezier(.2,1.3,.4,1)}
 .sheet .ic{font-size:2.4rem}
 .sheet h3{font-family:Georgia,serif;font-weight:normal;color:var(--y);font-size:1.3rem;margin:.4rem 0 .8rem}
-.sheet p{line-height:1.7;font-size:1.05rem}
+.sheet p{line-height:1.7;font-size:1.05rem;white-space:pre-line}
+.sheet img{width:100%;max-height:360px;object-fit:cover;border-radius:12px;border:2px solid var(--y);margin-bottom:1rem}
+.sheet img[hidden],.sheet a[hidden]{display:none}
+.sheet .btn{margin-top:1rem}
 .x{position:absolute;top:.6rem;right:.6rem;width:36px;height:36px;border-radius:50%;border:1px solid rgba(250,204,21,.4);background:none;color:var(--y);cursor:pointer}
 .x:hover,.x:focus-visible{background:var(--y);color:#0e0e11;outline:none}
 @keyframes pop{from{transform:scale(.85);opacity:0}}
 .heart{position:fixed;bottom:-30px;z-index:99;font-size:1.6rem;pointer-events:none;animation:up 2.6s ease-out forwards}
 @keyframes up{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
-@media (prefers-reduced-motion:reduce){.sheet,.heart{animation:none}.heart{display:none}.env,.vale,.opt{transition:none}}
+@media (prefers-reduced-motion:reduce){.sheet,.heart{animation:none}.heart{display:none}.vale,.opt,.pol{transition:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top">
-    <a class="btn" href="index.html">← Volver</a>
+    <a class="btn" href="https://srorochimaru.github.io/naho-mi-ni-a/">← Volver</a>
     <button class="btn" id="snd" aria-label="Activar o silenciar sonidos">🔊</button>
   </div>
 
@@ -77,24 +81,24 @@ h2{font-size:1.5rem;margin:2.8rem 0 .5rem;border-left:4px solid var(--y);padding
   <p class="sub">Este rinconcito es solo nuestro. Lo escondí entre las flores. Aquí hay juegos, vales y sorpresas, y voy a ir agregando más.</p>
 
   <h2>¿Qué tanto nos conocemos?</h2>
+  <p class="sub">Preguntas para que tú respondas, sobre ti, sobre mí y sobre nosotros. Cada ronda trae 8 nuevas y no se repiten hasta que se acaben todas.</p>
   <div class="box" id="quiz"></div>
 
   <h2>Arma nuestra próxima cita</h2>
-  <p class="sub">Tú eliges, yo me adapto. Sin presión y sin fecha obligatoria.</p>
+  <p class="sub">Tú eliges y nos ponemos de acuerdo. Sin presión y sin fecha obligatoria.</p>
   <div class="box" id="date"></div>
 
   <h2>Para reírnos de verdad</h2>
-  <p class="sub">Preguntas absurdas para responder juntos. Nada de lo que contestes está mal, y lo más raro gana.</p>
-  <div class="box" id="fun"><p class="q" id="funQ" aria-live="polite">Toca el botón y te sale una.</p><button class="btn solid" id="funBtn">Sorpréndeme 🎲</button> <a class="btn" id="funWa" href="#" target="_blank" rel="noopener" hidden>Contárselo a Josué 💬</a></div>
+  <p class="sub">Preguntas absurdas para que tú respondas. Nada está mal, y lo más raro gana.</p>
+  <div class="box"><p class="q" id="funQ" aria-live="polite">Toca el botón y te sale una.</p><button class="btn solid" id="funBtn">Sorpréndeme 🎲</button> <a class="btn" id="funWa" href="#" target="_blank" rel="noopener" hidden>Contárselo a Josué 💬</a></div>
 
   <h2>Vales de cariño</h2>
-  <p class="sub">Toca el que quieras canjear. Quedan marcados como usados.</p>
+  <p class="sub">Toca el que quieras canjear. Te sale un botón para avisarme por WhatsApp.</p>
   <div class="vales" id="vales"></div>
-  <a class="btn" id="valeWa" href="#" target="_blank" rel="noopener" hidden style="margin-top:.8rem">Avisarle a Josué 💬</a>
 
-  <h2>Abre cuando...</h2>
-  <p class="meta" id="count"></p>
-  <div class="grid" id="grid"></div>
+  <h2 id="galH">Nuestros momentos 📷</h2>
+  <p class="sub">Toca cualquier foto para verla más grande.</p>
+  <div class="gal" id="gal"></div>
 
   <section id="audioSec">
     <h2>Para escuchar 🎧</h2>
@@ -110,45 +114,160 @@ h2{font-size:1.5rem;margin:2.8rem 0 .5rem;border-left:4px solid var(--y);padding
     <button class="x" id="m-x" aria-label="Cerrar">✕</button>
     <div class="ic" id="m-ic"></div>
     <h3 id="m-t"></h3>
+    <img id="m-img" alt="" hidden>
     <p id="m-p"></p>
+    <a class="btn solid" id="m-wa" href="#" target="_blank" rel="noopener" hidden>Avisarle a Josué por WhatsApp 💬</a>
   </div>
 </div>
 
 <script>
-/* ===== AJUSTES ===== 
-   Tu número de WhatsApp con código de país y sin signos (ejemplo: 50370001234).
-   Si lo dejas vacío, los botones "Avisarle a Josué" no aparecen. */
-const WA_NUMBER = '';
+/* ===== AJUSTES ===== */
+const WA_NUMBER = '50375004668';   /* 503 (El Salvador) + tu número */
+
+/* Fotos: puedes cambiar el título (t), la fecha (d) y el mensaje (c) de cada una si quieres */
+const GALLERY = [
+  {
+    src:'1fc7d37c123e7753-50375004668_1570831023_g_us-AC79E38D524B34483C17E1E9B9AB91AB.jpg',
+    t:'Mirada de reina',
+    d:'Nivel: intocable',
+    c:'Esa cara de bicha cae mal por alguna razon me encanta. (me encantas)'
+  },
+  {
+    src:'02c0ede9f568148e-50375004668_1570831023_g_us-ACAE892938E7A18E3A77CE1DC8CE545C.jpg',
+    t:'Sonrisa pegrilosa',
+    d:'Detalle: tu cabello me encanta',
+    c:'Una de esas fotos donde ni te esfuerzas y ya arruinaste mi concentración por el resto del día.'
+  },
+  {
+    src:'2cadec080da46e77-50375004668_1570831023_g_us-AC8A91986F3E0616502E471B68D07E3B.jpg',
+    t:'Pegaditos',
+    d:'San Miguel / nosotros',
+    c:'Aquí se nota clarito quién es el bicho que te adora. Si pudiera pausar este segundo, lo hacía.'
+  },
+  {
+    src:'3bdec9952d4a449b-50375004668_1570831023_g_us-AC787708CD6CFA2D9581BF83B6598D90.jpg',
+    t:'Modo misterio',
+    d:'A centímetros de la cámara',
+    c:'Parece que vas a contar un chisme buenísimo o a juzgarme por no responder en dos minutos.'
+  },
+  {
+    src:'6e1b601dc02b6bf8-50375004668_1570831023_g_us-ACA321B1C4B3584C5C2EC100E35F1553.jpg',
+    t:'Recargando baterías',
+    d:'En el cine',
+    c:'Doomsday fue una pelicula sin sentido pero la disfrute estando contigo.'
+  },
+  {
+    src:'7ccd516e0dd548a1-50375004668_1570831023_g_us-AC55B7605B7300802E31760658E2C2EB.jpg',
+    t:'Presumida',
+    d:'Bichita miada',
+    c:'El sol pegándote bonito y yo pensando en qué llevarte la próxima vez que nos veamos.'
+  },
+  {
+    src:'11f54ec196f3b8aa-50375004668_1570831023_g_us-AC5E6A166C2ADEAEF3E49158779D8817.jpg',
+    t:'Dulce y tranquila',
+    d:'De mis fotos favoritas',
+    c:'De esas fotos que guardas para cuando necesitas acordarte de por qué vale la pena todo.'
+  },
+  {
+    src:'48c1d5a449613fa8-50375004668_1570831023_g_us-AC791A7D66CF086F8E7E3F7C25C4CE51.jpg',
+    t:'EHHH TE BAÑASTE',
+    d:'Creo',
+    c:'Sea que te hayas bañado o no, igual seguirás chocina... y aun así este bicho te adora.'
+  },
+  {
+    src:'371d2588f7a33395-50375004668_1570831023_g_us-AC4008ED6251DF8E54AD4EB140F14A3F.jpg',
+    t:'Dogtora tenia que ser',
+    d:'como caen mal esas de veterinaria',
+    c:'sobre todo si son de la UES'
+  },
+  {
+    src:'824a1575c6826ed1-50375004668_1570831023_g_us-AC5E4D4F19B0759D6E78C963B2616FE8.jpg',
+    t:'¡ANIMAL PELIGROSO!',
+    d:'Alerta máxima',
+    c:'Aquí podemos ver al animal más peligroso del mundo.\n\nY la serpiente está en sus manos con mucho miedo.'
+  },
+  {
+    src:'2709f92663c48739-50375004668_1570831023_g_us-AC4E9D3595041E949369C49368914419.jpg',
+    t:'Ingeniero tenia que ser',
+    d:'SI, SI YA SE',
+    c:'Pinches ingenieros caen mal de la UGB tenian que ser, ya se (bichita miada) 😒'
+  },
+  {
+    src:'6923fc93c6620095-50375004668_1570831023_g_us-ACBBE485529D2C99C6EE4EEDE453974E.jpg',
+    t:'Escudo anti-estrés',
+    d:'Con Bluey',
+    c:'El peluche sagrado. Si algún día se pierde, activamos protocolo de búsqueda nacional.'
+  },
+  {
+    src:'9486371bb5580458-50375004668_1570831023_g_us-AC869A0340AD25BE79D40FD0EB53B518.jpg',
+    t:'Rarita',
+    d:'MMM DIGO rarity',
+    c:'Me encata esa sonrisa tuya, y te vez presiosa, lo malo?? no veo los ojos que a mi me encantan en esa foto.'
+  },
+  {
+    src:'a74f7b3e91678062-50375004668_1570831023_g_us-ACB7E17443FCA80C3E40368F69692394.jpg',
+    t:'El beso que vale oro',
+    d:'Momento favorito',
+    c:'Aquí ya no hay duda: este bicho te adora. Qué suerte la mía haberte encontrado.'
+  },
+  {
+    src:'f13559e2be36f52f-50375004668_1570831023_g_us-AC782862667EAF59F914D01A3A82FC72.jpg',
+    t:'Paz total',
+    d:'Sin filtros raros',
+    c:'Tu sonrisa calmada es literal mi botón de reset cuando el día viene pesado.'
+  },
+  {
+    src:'fb5d8191204bd658-50375004668_1570831023_g_us-AC11430DE4A0D71EB8D320CDDB979FC3.jpg',
+    t:'bichita miada plus???',
+    d:'con peluchin???',
+    c:'Hasta en versión nostalgia se nota el cariño. Un pedacito de historia que me encanta conocer.'
+  }
+];
 
 const QUIZ = [
- {q:'¿Quién nos presentó?', o:['Mauricio','Jahir','Daniel','Jeni'], a:0, ok:'Mauricio, el que no sabía lo que estaba haciendo 😂'},
- {q:'¿Qué día nos vimos por primera vez en persona?', o:['12 de septiembre','16 de septiembre','26 de septiembre','3 de octubre'], a:2, ok:'El 26 de septiembre, el bus a San Miguel.'},
- {q:'¿A qué dijiste que sonaba mi voz?', o:['Narrador de documentales','Personaje de Disney','Locutor de radio','Bluey'], a:1, ok:'Personaje de Disney, y ya ni lo dices.'},
- {q:'¿Cuál es el deporte que más practicas?', o:['Natación','Tenis','Voleibol','Atletismo'], a:2, ok:'Voleibol, y en segundo lugar baloncesto.'},
- {q:'¿Cómo se llama tu perrito de 15 años?', o:['Luna','Peluchín','Davinchi','Max'], a:1, ok:'Peluchín, el consentido.'},
- {q:'¿Quién es tu personaje favorito de Peaky Blinders?', o:['Tommy','Arthur','Ada','Polly'], a:3, ok:'La tía Polly, hasta la muerte.'},
- {q:'¿Dónde comimos el día que te pedí que fueras mi novia?', o:['Campero','Wendy\u2019s','Pizza Hut','Pupusería'], a:1, ok:'Wendy\u2019s, el lugar más cercano ese día.'},
- {q:'En tu sueño, ¿qué puente se había caído?', o:['Cuscatlán','De Oro','Urbina','Golden Gate'], a:2, ok:'El puente Urbina, y tú pensando en la tarea.'}
+ {q:'¿Quién nos presentó?', o:['Mauricio','Jahir','Daniel','Ramón'], a:0, ok:'Mauricio, y así empezó todo.'},
+ {q:'¿En qué red social empezó nuestro primer chat?', o:['Instagram','WhatsApp','TikTok','Facebook'], a:0, ok:'En Instagram.'},
+ {q:'¿En qué mes nos conocimos?', o:['Agosto','Septiembre','Octubre','Noviembre'], a:1, ok:'En septiembre de 2026.'},
+ {q:'¿En qué fecha nos vimos por primera vez en persona?', o:['12 de septiembre','16 de septiembre','26 de septiembre','3 de octubre'], a:2, ok:'El 26 de septiembre.'},
+ {q:'¿En qué ciudad nos vimos esa primera vez?', o:['San Salvador','San Miguel','Santa Ana','La Unión'], a:1, ok:'En San Miguel.'},
+ {q:'¿A qué dijiste que sonaba mi voz?', o:['Narrador de documentales','Personaje de Disney','Locutor de radio','Robot'], a:1, ok:'A un personaje de Disney, y ya ni me lo dices.'},
+ {q:'¿Cuál fue el deporte que más practicaste?', o:['Natación','Bádminton','Atletismo','Tenis'], a:1, ok:'Bádminton, y después voleibol y baloncesto.'},
+ {q:'¿Cómo se llama tu perrito viejito?', o:['Luna','Peluchín','Davinchi','Max'], a:1, ok:'Peluchín, el consentido.'},
+ {q:'¿Cuál de tus perritos se va a pasear si no están pendientes?', o:['Luna','Peluchín','Toby','Rex'], a:0, ok:'Luna, la aventurera chiquita.'},
+ {q:'¿Cuál es tu personaje favorito de Peaky Blinders?', o:['Tommy','Arthur','Ada','Polly'], a:3, ok:'Polly, hasta la muerte.'},
+ {q:'¿Qué peluche cuidas como un tesoro?', o:['Bluey','Stitch','Oso panda','Hello Kitty'], a:0, ok:'El de Bluey.'},
+ {q:'¿Qué inventaste en octavo grado?', o:['Una salsa verde','Un postre','Un juego','Una canción'], a:0, ok:'Una salsa verde.'},
+ {q:'¿Qué le gusta ponerle a tu aguacate?', o:['Chile','Miel','Azúcar','Mayonesa'], a:0, ok:'Chile, con tostaditos.'},
+ {q:'¿Qué ingrediente salvadoreño te encanta?', o:['Loroco','Cilantro','Perejil','Apio'], a:0, ok:'Loroco.'},
+ {q:'¿De cuál de estas comidas eres fan?', o:['Alitas','Papaya','Sopa Maggi','Piña'], a:0, ok:'De las alitas.'},
+ {q:'Además de las alitas, ¿qué te gusta?', o:['Papaya','Sopa Maggi','Pizza','Ensalada de piña'], a:2, ok:'La pizza.'},
+ {q:'¿Qué día cumples años?', o:['26 de octubre','12 de septiembre','28 de noviembre','24 de diciembre'], a:0, ok:'El 26 de octubre.'},
+ {q:'¿Cuántos años cumpliste en 2026?', o:['19','20','21','22'], a:2, ok:'21.'},
+ {q:'¿Qué día del mes celebramos nuestro mesiversario?', o:['12','16','26','28'], a:3, ok:'Los 28, desde el 28 de noviembre.'},
+ {q:'¿Qué estudias?', o:['Medicina Veterinaria','Derecho','Arquitectura','Enfermería'], a:0, ok:'Medicina Veterinaria.'},
+ {q:'¿Qué estudio yo?', o:['Ingeniería en Sistemas y Redes','Medicina','Diseño gráfico','Psicología'], a:0, ok:'Ingeniería en Sistemas y Redes.'},
+ {q:'¿Dónde trabajo en temporada?', o:['Restaurante, de mesero','Banco','Taller mecánico','Escuela'], a:0, ok:'De mesero, y a veces en otras cosas.'},
+ {q:'¿Cómo se llama mi mascota?', o:['Davinchi','Peluchín','Luna','Max'], a:0, ok:'Davinchi.'},
+ {q:'¿Dónde comimos cuando te pedí que fueras mi novia?', o:['Campero','Wendy\u2019s','Pizza Hut','Pupusería'], a:1, ok:'En Wendy\u2019s, el lugar más cercano ese día.'},
+ {q:'¿Qué te llevé ese día?', o:['Un ramo de flores','Un peluche','Unos aretes','Un libro'], a:0, ok:'Un ramo de flores.'},
+ {q:'¿Qué dijiste que Marvel no iba a dejar caer?', o:['Su gallina de huevos de oro','Su mejor personaje','Su mejor película','Su estudio'], a:0, ok:'Su gallina de huevos de oro.'},
+ {q:'¿A qué hora dijiste que te ibas a levantar sin alarma?', o:['6 a. m.','8 a. m.','10 a. m.','12 p. m.'], a:2, ok:'A las 10, y ganaste la apuesta.'},
+ {q:'¿Quién ganó la apuesta de levantarse sin alarma?', o:['Josué','Tú','Empate','Luna'], a:1, ok:'Tú, sin dudas.'},
+ {q:'¿Qué lugar visitaste el 26 de diciembre con Jeni y Ramón?', o:['Torolomo','Costa del Sol','Perquín','Joya de Cerén'], a:0, ok:'Torolomo.'},
+ {q:'¿Qué te prometí el 29 de septiembre?', o:['Hacerte cartitas','Comprarte un carro','Llevarte de viaje','Enseñarte a cocinar'], a:0, ok:'Hacerte cartitas.'},
+ {q:'¿De qué era tu sueño del 24 de diciembre?', o:['Se cayó el puente Urbina','Te quedabas sin celular','Ganabas la lotería','Volabas en avión'], a:0, ok:'Se había caído el puente Urbina.'},
+ {q:'¿Qué quería yo comprar para que jugáramos juntos?', o:['Raquetas de bádminton','Una consola','Un balón de vóley','Bicicletas'], a:0, ok:'Raquetas de bádminton.'}
 ];
 
 const PLAN = [
- {t:'¿Qué plan?', o:['Película por llamada','Película de tarde','Paseo de tarde','Jugar vóley o bádminton']},
- {t:'¿Qué comemos?', o:['Pupusas','Tostaditos con aguacate y chile','Tacos','Sorpréndeme']},
- {t:'¿Cuándo?', o:['Esta semana','En fin de semana','Cuando tú puedas']}
-];
-
-const VALES = [
- {i:'🎬',t:'Película por llamada, tú eliges'},
- {i:'🍽️',t:'Tú eliges la comida'},
- {i:'🤗',t:'Un abrazo largo, sin prisa'},
- {i:'🎧',t:'Una playlist hecha para ti'},
- {i:'🏐',t:'Un rato de vóley o bádminton, sin presión'},
- {i:'🌅',t:'Un paseo de tarde, sin prisa'},
- {i:'🤐',t:'Un día sin bromas mías'}
+ {t:'¿Qué plan?', o:['Ver una película en persona','Película por llamada','Un paseo','Jugar bádminton o vóley','Salir a comer','Ir de compras']},
+ {t:'¿Qué comemos?', o:['Alitas','Pizza','Pupusas','Tostaditos con aguacate y chile','Tacos','Sorpréndeme']},
+ {t:'¿Dónde?', o:['En San Miguel','En un punto intermedio','En mi zona','Lo hablamos']},
+ {t:'¿Cuándo?', o:['Esta semana','En fin de semana','Cuando tú puedas','Lo hablamos']}
 ];
 
 const FUN = [
- 'Si Luna, Peluchín y Davinchi tuvieran un grupo de WhatsApp, ¿de qué hablarían?',
+ 'Si Luna y Peluchín tuvieran un grupo de WhatsApp, ¿de qué hablarían?',
  '¿Cómo se llamaría la película de nuestra historia, y quién sería el villano?',
  '¿Qué superpoder inútil te gustaría tener?',
  'Si el puente Urbina hablara, ¿qué diría después de caerse en tu sueño?',
@@ -164,22 +283,18 @@ const FUN = [
  'Si hubiera un campeonato mundial de algo tonto, ¿en qué serías campeona?'
 ];
 
-const OPEN_WHEN = [
- {i:'📚',t:'tengas parcial',x:'Ya sabes más de lo que crees. Respira, haz lo tuyo, y después me cuentas cómo te fue.'},
- {i:'🙈',t:'te dé pena',x:'No pasa nada. Aquí nadie te juzga, y menos yo.'},
- {i:'🤫',t:'no sepas qué decir',x:'No hace falta decir nada. A veces estar ahí ya es suficiente.'},
- {i:'📵',t:'tarde en responderte',x:'Seguro ando trabajando o dormido. No te he olvidado, en cuanto pueda te escribo.'},
- {i:'🌙',t:'se te vaya el sueño',x:'Cierra los ojos, pon música bajita y piensa en algo bonito. Mañana me cuentas lo que quieras.'},
- {i:'🏐',t:'quieras jugar vóley',x:'Cuando quieras, jugamos juntos. No soy el mejor, pero contigo me divierto seguro.'},
- {i:'🏆',t:'saques buena nota',x:'¡Felicidades! Sabía que podías. Te lo ganaste tú.'},
- {i:'🫂',t:'estés triste',x:'Está bien estar triste. No tienes que explicarme nada. Si quieres, te escucho.'},
- {i:'🚶‍♀️',t:'quieras salir a pasear',x:'Dime a dónde y a qué hora, y yo me encargo de que sea sin prisa.'},
- {i:'📞',t:'estemos lejos',x:'Aunque estemos lejos, una llamada de buenas noches siempre sirve.'},
- {i:'🎉',t:'tengas un logro',x:'Te lo mereces. Cuéntamelo todo, quiero escuchar cada detalle.'},
- {i:'😂',t:'quieras reírte de verdad',x:'Ve a la sección "Para reírnos de verdad", saca una pregunta absurda y respóndemela. Quiero escuchar tu respuesta.'}
+const VALES = [
+ {i:'🎬',t:'Ver una película en persona, tú eliges'},
+ {i:'📞',t:'Película por llamada, tú eliges'},
+ {i:'🍕',t:'Pizza o alitas, tú eliges'},
+ {i:'🤗',t:'Un abrazo largo, sin prisa'},
+ {i:'🎧',t:'Una playlist hecha para ti'},
+ {i:'🏸',t:'Un partido de bádminton juntos'},
+ {i:'🌅',t:'Un paseo de tarde, sin prisa'},
+ {i:'🤐',t:'Un día sin bromas mías'}
 ];
 
-/* Sonido y utilidades */
+/* ===== Utilidades ===== */
 const NOTES=[392,440,523.25,587.33,659.25,783.99];
 let ctx, soundOn=true;
 function tone(f,t=0,d=1,v=.08){
@@ -199,46 +314,68 @@ function hearts(n=14){
 }
 function load(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function wa(msg){return 'https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(msg)}
+
 const modal=document.getElementById('modal'); let lastEl=null;
-function openModal(ic,t,x,el){lastEl=el;document.getElementById('m-ic').textContent=ic;document.getElementById('m-t').textContent=t;document.getElementById('m-p').textContent=x;modal.hidden=false;document.getElementById('m-x').focus()}
+function openModal(ic,t,x,el,o){
+  o=o||{}; lastEl=el;
+  document.getElementById('m-ic').textContent=ic;
+  document.getElementById('m-t').textContent=t;
+  document.getElementById('m-p').textContent=x||'';
+  const im=document.getElementById('m-img'); if(o.img){im.src=o.img;im.alt=t;im.hidden=false}else{im.hidden=true}
+  const w=document.getElementById('m-wa'); if(o.wa){w.href=wa(o.wa);w.hidden=false}else{w.hidden=true}
+  modal.hidden=false; document.getElementById('m-x').focus();
+}
 function closeM(){modal.hidden=true;tone(330,0,.4,.05);if(lastEl)lastEl.focus()}
 document.getElementById('m-x').onclick=closeM;
 modal.addEventListener('click',e=>{if(e.target===modal)closeM()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)closeM()});
 
-/* Quiz */
+/* ===== Quiz por rondas, sin repetir ===== */
 (function(){
-  const box=document.getElementById('quiz'); let n=0, score=0;
-  function show(){
-    if(n>=QUIZ.length){
-      const msg = score>=QUIZ.length-1 ? 'Nos conocemos de memoria 💛' : score>=QUIZ.length/2 ? 'Vamos muy bien, y todavía queda mucho por descubrir 🌻' : 'Nos falta conocernos más, y eso es lo bonito ✨';
-      box.innerHTML=''; const p=document.createElement('p'); p.className='q'; p.textContent='Sacaste '+score+' de '+QUIZ.length+'. '+msg;
-      const b=document.createElement('button'); b.className='btn solid'; b.textContent='Jugar otra vez'; b.onclick=()=>{n=0;score=0;show()};
-      box.append(p,b); tone(NOTES[3],0,.8);tone(NOTES[5],.14,1,.05); if(score>=QUIZ.length-1) hearts(16); return;
+  const PER=8, box=document.getElementById('quiz');
+  let used=load('quiz-usadas',[]).filter(i=>i<QUIZ.length), round=[], n=0, score=0;
+  function newRound(){
+    let pool=QUIZ.map((_,i)=>i).filter(i=>!used.includes(i));
+    let reset=false;
+    if(pool.length<PER){used=[];pool=QUIZ.map((_,i)=>i);reset=true}
+    round=shuffle(pool).slice(0,PER); used=used.concat(round); save('quiz-usadas',used); n=0; score=0; return reset;
+  }
+  function start(){const reset=newRound(); show(reset)}
+  function show(note){
+    if(n>=round.length){
+      const left=QUIZ.length-used.length;
+      const msg = score>=PER-1 ? 'Nos conocemos de memoria 💛' : score>=PER/2 ? 'Vamos muy bien, y todavía queda mucho por descubrir 🌻' : 'Nos falta conocernos más, y eso es lo bonito ✨';
+      box.innerHTML=''; const p=document.createElement('p'); p.className='q'; p.textContent='Sacaste '+score+' de '+PER+'. '+msg;
+      const info=document.createElement('p'); info.className='round'; info.textContent=left>=PER?('Quedan '+left+' preguntas nuevas.'):'Ya salieron todas las preguntas. Si juegas otra vez, se mezclan de nuevo.';
+      const b=document.createElement('button'); b.className='btn solid'; b.style.marginTop='.8rem'; b.textContent=left>=PER?'Siguiente ronda':'Empezar de nuevo'; b.onclick=start;
+      box.append(p,info,b); tone(NOTES[3],0,.8);tone(NOTES[5],.14,1,.05); if(score>=PER-1) hearts(16); return;
     }
-    const q=QUIZ[n]; box.innerHTML='';
-    const bar=document.createElement('div'); bar.className='bar'; bar.innerHTML='<i></i>'; bar.firstChild.style.width=(n/QUIZ.length*100)+'%';
-    const h=document.createElement('p'); h.className='q'; h.textContent=(n+1)+'. '+q.q;
+    const q=QUIZ[round[n]]; box.innerHTML='';
+    const bar=document.createElement('div'); bar.className='bar'; bar.innerHTML='<i></i>'; bar.firstChild.style.width=(n/PER*100)+'%';
+    const r=document.createElement('p'); r.className='round'; r.textContent='Pregunta '+(n+1)+' de '+PER+(note?' · Se mezclaron de nuevo':'');
+    const h=document.createElement('p'); h.className='q'; h.textContent=q.q;
     const opts=document.createElement('div'); opts.className='opts';
     const fb=document.createElement('p'); fb.className='fb'; fb.setAttribute('aria-live','polite');
     let done=false;
-    q.o.forEach((t,i)=>{
-      const b=document.createElement('button'); b.className='opt'; b.type='button'; b.textContent=t;
+    const order=shuffle(q.o.map((t,i)=>({t,ok:i===q.a})));
+    order.forEach(it=>{
+      const b=document.createElement('button'); b.className='opt'; b.type='button'; b.textContent=it.t; b.dataset.ok=it.ok?'1':'';
       b.onclick=()=>{ if(done) return; done=true;
-        if(i===q.a){score++;b.classList.add('good');fb.textContent='¡Sí! '+q.ok;tone(NOTES[4],0,.7);tone(NOTES[5],.1,.8,.05)}
-        else{b.classList.add('bad');opts.children[q.a].classList.add('good');fb.textContent='Casi. '+q.ok;tone(220,0,.5,.05)}
-        const nx=document.createElement('button'); nx.className='btn'; nx.textContent=n+1<QUIZ.length?'Siguiente':'Ver resultado'; nx.style.marginTop='.8rem'; nx.onclick=()=>{n++;show()};
+        if(it.ok){score++;b.classList.add('good');fb.textContent='¡Sí! '+q.ok;tone(NOTES[4],0,.7);tone(NOTES[5],.1,.8,.05)}
+        else{b.classList.add('bad');[...opts.children].find(x=>x.dataset.ok).classList.add('good');fb.textContent='Casi. '+q.ok;tone(220,0,.5,.05)}
+        const nx=document.createElement('button'); nx.className='btn'; nx.textContent=n+1<PER?'Siguiente':'Ver resultado'; nx.style.marginTop='.8rem'; nx.onclick=()=>{n++;show()};
         box.append(nx); nx.focus();
       };
       opts.append(b);
     });
-    box.append(bar,h,opts,fb);
+    box.append(bar,r,h,opts,fb);
   }
-  show();
+  start();
 })();
 
-/* Arma nuestra cita */
+/* ===== Arma nuestra cita ===== */
 (function(){
   const box=document.getElementById('date'); const pick=Array(PLAN.length).fill(null);
   const res=document.createElement('div'); res.className='result'; res.hidden=true;
@@ -247,7 +384,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)closeM()});
     const h=document.createElement('h3'); h.textContent=(si+1)+'. '+s.t; const c=document.createElement('div'); c.className='chips';
     s.o.forEach((t,oi)=>{
       const b=document.createElement('button'); b.type='button'; b.className='chip'; b.textContent=t;
-      b.onclick=()=>{ pick[si]=oi; [...c.children].forEach(x=>x.classList.remove('on')); b.classList.add('on'); tone(NOTES[si+2],0,.5,.06); render(); };
+      b.onclick=()=>{ pick[si]=oi; [...c.children].forEach(x=>x.classList.remove('on')); b.classList.add('on'); tone(NOTES[si+1],0,.5,.06); render(); };
       c.append(b);
     });
     d.append(h,c); box.append(d);
@@ -255,59 +392,54 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)closeM()});
   box.append(res);
   function render(){
     if(pick.some(v=>v===null)){res.hidden=true;return}
-    const txt='Plan: '+PLAN[0].o[pick[0]]+', con '+PLAN[1].o[pick[1]].toLowerCase()+'. Cuándo: '+PLAN[2].o[pick[2]].toLowerCase()+'.';
+    const txt='Plan: '+PLAN[0].o[pick[0]]+', con '+PLAN[1].o[pick[1]].toLowerCase()+'. Dónde: '+PLAN[2].o[pick[2]].toLowerCase()+'. Cuándo: '+PLAN[3].o[pick[3]].toLowerCase()+'.';
     res.hidden=false; res.innerHTML=''; const p=document.createElement('p'); p.textContent=txt; res.append(p);
-    if(WA_NUMBER){const a=document.createElement('a'); a.className='btn solid'; a.style.marginTop='.8rem'; a.target='_blank'; a.rel='noopener'; a.href=wa('Armé nuestra próxima cita en el sitio 💛 '+txt); a.textContent='Mandárselo a Josué 💬'; res.append(a)}
-    else {const q=document.createElement('p'); q.style.cssText='color:var(--mut);margin-top:.5rem;font-size:.9rem'; q.textContent='Cuéntamelo cuando quieras y lo planeamos.'; res.append(q)}
+    const a=document.createElement('a'); a.className='btn solid'; a.style.marginTop='.8rem'; a.target='_blank'; a.rel='noopener'; a.href=wa('Armé nuestra próxima cita en el sitio 💛 '+txt); a.textContent='Mandárselo a Josué 💬'; res.append(a);
     tone(NOTES[3],0,.8);tone(NOTES[5],.12,1,.05);hearts(8);
   }
 })();
 
-/* Preguntas absurdas */
+/* ===== Preguntas absurdas ===== */
 (function(){
   const q=document.getElementById('funQ'), b=document.getElementById('funBtn'), l=document.getElementById('funWa');
   let bag=[], last=-1;
   b.onclick=()=>{
-    if(!bag.length) bag=FUN.map((_,i)=>i).filter(i=>i!==last).sort(()=>Math.random()-.5);
+    if(!bag.length) bag=shuffle(FUN.map((_,i)=>i).filter(i=>i!==last));
     last=bag.pop(); q.textContent=FUN[last]; b.textContent='Otra 🎲';
     tone(NOTES[last%6],0,.6,.06); tone(NOTES[(last+2)%6],.1,.7,.04);
-    if(WA_NUMBER){l.href=wa('Me tocó esta pregunta en el sitio: '+FUN[last]+' Ya tengo mi respuesta 😄');l.hidden=false}
+    l.href=wa('Me tocó esta pregunta en el sitio: '+FUN[last]+' Ya tengo mi respuesta 😄'); l.hidden=false;
   };
 })();
 
-/* Vales */
+/* ===== Vales ===== */
 (function(){
-  const used=load('vales-usados',[]); const g=document.getElementById('vales'); const link=document.getElementById('valeWa');
+  const used=load('vales-usados',[]); const g=document.getElementById('vales');
   VALES.forEach((v,k)=>{
     const b=document.createElement('button'); b.type='button'; b.className='vale'+(used.includes(k)?' used':'');
     b.innerHTML='<span class="ic"></span><span class="lb"></span>'; b.querySelector('.ic').textContent=v.i; b.querySelector('.lb').textContent=v.t;
     b.onclick=()=>{
-      if(used.includes(k)){openModal('✔️','Ya lo usaste','Este vale ya fue canjeado. Si quieres otro, pídemelo.',b);return}
+      const msg='Canjeé un vale en el sitio: '+v.t+' 💛';
+      if(used.includes(k)){openModal('✔️','Ya lo canjeaste','«'+v.t+'»\nSi quieres recordármelo, toca el botón.',b,{wa:'Te recuerdo mi vale: '+v.t+' 💛'});return}
       used.push(k);save('vales-usados',used);b.classList.add('used');
       tone(NOTES[3],0,.8);tone(NOTES[5],.12,1,.05);hearts(8);
-      openModal(v.i,'Vale canjeado','«'+v.t+'». Avísame cuando quieras usarlo y lo hacemos realidad.',b);
-      if(WA_NUMBER){link.href=wa('Canjeé un vale en el sitio: '+v.t+' 💛');link.hidden=false}
+      openModal(v.i,'Vale canjeado','«'+v.t+'»\nAvísame por WhatsApp y lo hacemos realidad.',b,{wa:msg});
     };
     g.append(b);
   });
 })();
 
-/* Abre cuando... */
+/* ===== Galería de fotos ===== */
 (function(){
-  let opened=load('abre-cuando-2',[]); const grid=document.getElementById('grid'), count=document.getElementById('count');
-  function rc(){count.textContent='Has abierto '+opened.length+' de '+OPEN_WHEN.length+'. Ábrelas cuando de verdad te toquen.'}
-  OPEN_WHEN.forEach((o,k)=>{
-    const b=document.createElement('button'); b.type='button'; b.className='env'+(opened.includes(k)?' open':'');
-    b.innerHTML='<span class="ic"></span><span class="lb"></span>';
-    b.querySelector('.ic').textContent=opened.includes(k)?'✓':'✉️'; b.querySelector('.lb').textContent='Abre cuando '+o.t;
-    b.onclick=()=>{
-      openModal(o.i,'Abre cuando '+o.t,o.x,b);
-      const n=NOTES[k%NOTES.length]; tone(n,0,1); tone(n*1.5,.12,1.2,.05);
-      if(!opened.includes(k)){opened.push(k);save('abre-cuando-2',opened);b.classList.add('open');b.querySelector('.ic').textContent='✓';rc();if(opened.length===OPEN_WHEN.length)hearts(18)}
-    };
-    grid.append(b);
+  if(!GALLERY.length) return;
+  document.getElementById('galH').hidden=false; const g=document.getElementById('gal');
+  GALLERY.forEach((f,k)=>{
+    const b=document.createElement('button'); b.type='button'; b.className='pol';
+    const im=document.createElement('img'); im.src=f.src; im.alt=f.t||'Foto'; im.loading='lazy';
+    const sp=document.createElement('span'); sp.textContent=f.t||'';
+    b.append(im,sp);
+    b.onclick=()=>{ openModal('📷',f.t||'Un recuerdo',(f.d?f.d+'\n\n':'')+(f.c||''),b,{img:f.src}); const n=NOTES[k%6]; tone(n,0,1);tone(n*1.5,.12,1.2,.05) };
+    g.append(b);
   });
-  rc();
 })();
 
 /* Audios: si el archivo no existe, se oculta solo */
@@ -315,6 +447,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)closeM()});
   const box=document.getElementById(id), a=box.querySelector('audio');
   a.addEventListener('error',()=>{box.remove(); if(!document.querySelector('.audio')) document.getElementById('audioSec').remove()});
 });
+
 </script>
 </body>
 </html>
